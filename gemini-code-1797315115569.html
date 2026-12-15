@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIボクササイズ君｜全機能プロトタイプ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            charcoal: '#141418',
+            card: '#1b1b22',
+            ember: '#f97316',
+            crimson: '#ef4444'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    .bar-transition {
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-zinc-100 selection:bg-orange-500/30 selection:text-orange-200">
+  <div class="mx-auto max-w-md px-4 pb-12 pt-5 space-y-4">
+
+    <!-- 0. ヘッダー＆コンディション＆音声トグル -->
+    <header class="rounded-2xl bg-charcoal border border-zinc-800/90 p-4 shadow-lg">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-orange-500 text-xl shadow-md shadow-orange-500/20">
+            🥊
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight text-white">AIボクササイズ君</h1>
+            <p class="text-[11px] text-zinc-400">自宅スキマ時間コーチ・全機能稼働版</p>
+          </div>
+        </div>
+        <button
+          id="voiceToggleBtn"
+          type="button"
+          class="rounded-xl border border-zinc-700 bg-card px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-orange-400/60 transition flex items-center gap-1.5"
+          title="パンチ掛け声の音声読み上げ切替"
+        >
+          <span id="voiceIcon">🔊</span>
+          <span id="voiceLabel">音声ON</span>
+        </button>
+      </div>
+
+      <!-- 今日のコンディション選択 -->
+      <div class="mt-3.5 pt-3 border-t border-zinc-800/80">
+        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+          <span>今日のコンディション</span>
+          <span id="conditionTip" class="text-orange-300 font-medium">キレ重視でいこう！</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2" id="conditionGroup">
+          <button data-cond="元気" class="cond-btn rounded-xl border border-orange-500 bg-orange-500/20 py-2 text-xs font-bold text-orange-200 transition">
+            🔥 元気
+          </button>
+          <button data-cond="普通" class="cond-btn rounded-xl border border-zinc-800 bg-card py-2 text-xs font-semibold text-zinc-300 hover:border-zinc-700 transition">
+            ⚡ 普通
+          </button>
+          <button data-cond="疲れ気味" class="cond-btn rounded-xl border border-zinc-800 bg-card py-2 text-xs font-semibold text-zinc-300 hover:border-zinc-700 transition">
+            🌿 疲れ気味
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. メインメッセージ（今日の提案・ラウンドタイマー・完了ボタン・履歴導線） -->
+    <section class="rounded-2xl bg-gradient-to-b from-card to-charcoal border border-orange-500/30 p-4 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-orange-500/15 border border-orange-500/30 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">
+            AIの今日の提案
+          </span>
+          <h2 id="activeMenuTitle" class="mt-2 text-xl font-extrabold text-white leading-snug">
+            脂肪燃焼・全身シェイプ
+          </h2>
+          <p id="activeMenuSub" class="text-xs text-zinc-400 mt-0.5">
+            3分×3ラウンド（9分）・高強度｜基礎ジャブ＆ストレート＋ステップ
+          </p>
+        </div>
+        <span id="activeMenuBadge" class="shrink-0 rounded-lg bg-red-500/20 border border-red-500/40 px-2 py-1 text-[11px] font-bold text-red-300">
+          約95kcal
+        </span>
+      </div>
+
+      <!-- ラウンドタイマー＆リアルタイム掛け声 -->
+      <div class="rounded-xl bg-obsidian/90 border border-zinc-800 p-3.5 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-zinc-300">
+            ROUND <span id="roundNum" class="text-orange-400 text-sm">1</span> / <span id="roundTotal">3</span>
+          </span>
+          <span id="timerStatusText" class="text-zinc-400">待機中</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-2">
